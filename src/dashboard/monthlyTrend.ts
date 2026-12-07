@@ -19,3 +19,11 @@ Record<string,number>{
 
   return monthlyTotals;
 }
+
+function sortMonthlyTotals(monthlyTotals: Record<string, number>):[string,number][]{
+
+  return Object.entries(monthlyTotals).sort(
+    (a,b)=>a[0].localeCompare(b[0])
+  )
+
+}
