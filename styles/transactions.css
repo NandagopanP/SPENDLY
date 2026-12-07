@@ -1,0 +1,129 @@
+.main-content[hidden] {
+    display: none;
+}
+
+.transactions-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.transactions-header .header-title {
+    font-family: "Inter", sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+}
+
+.header-text {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+}
+
+.add-expense-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 18px;
+    background-color: #059669;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.add-expense-btn:hover {
+    background-color: #047857;
+}
+
+.add-expense-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Transaction Filters */
+
+.transactions-filters {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+/* Search Bar */
+
+.transaction-search {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+}
+
+.transaction-search svg {
+    width: 18px;
+    height: 18px;
+    color: #64748B;
+    flex-shrink: 0;
+}
+
+.transaction-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #064E3B;
+}
+
+.transaction-search input::placeholder {
+    color: #94A3B8;
+}
+
+.transaction-search:focus-within {
+    outline: 2px solid #10B981;
+    outline-offset: 2px;
+}
+
+/* Category Filter */
+
+.transaction-filter {
+    padding: 10px 14px;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #064E3B;
+    cursor: pointer;
+}
+
+.transaction-filter:focus-visible {
+    outline: 2px solid #10B981;
+    outline-offset: 2px;
+}
+
+/* Responsive Filters */
+
+@media (max-width: 768px) {
+    .transactions-filters {
+        flex-wrap: wrap;
+    }
+
+    .transaction-search {
+        flex-basis: 100%;
+    }
+}

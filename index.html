@@ -4,7 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Spendly</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./styles/dashboard.css" />
+    <link rel="stylesheet" href="./styles/transactions.css" />
   </head>
   <body>
     <div class="side-bar">
@@ -38,7 +45,10 @@
         <h3 class="promo-title">Spend smarter Save more</h3>
       </div>
     </div>
-    <main class="main-content">
+
+
+
+    <main class="main-content" id="dashboard-page" hidden>
       <div class="dashboard-header">
         <div class="header-text">
           <h1 class="header-title">Dashboard</h1>
@@ -162,6 +172,65 @@
         </div>
       </section>
     </main>
+
+    <main class="main-content" id="transactions-page">
+
+  <div class="transactions-header">
+    <div class="header-text">
+      <h1 class="header-title">Transactions</h1>
+      <p class="header-p">Manage and track your expenses</p>
+    </div>
+
+    <button class="add-expense-btn" id="add-expense-btn">
+      <i data-lucide="plus"></i>
+      <span>Add Expense</span>
+    </button>
+  </div>
+  <div class="transactions-filters">
+
+  <div class="transaction-search">
+    <i data-lucide="search"></i>
+    <input
+      type="text"
+      id="transaction-search"
+      placeholder="Search expenses..."
+      aria-label="Search expenses"
+    />
+  </div>
+
+  <select class="transaction-filter" id="category-filter"
+    aria-label="Filter by category">
+    <option value="all">All Categories</option>
+    <option value="Food">Food</option>
+    <option value="Transport">Transport</option>
+    <option value="Selfcare">Selfcare</option>
+    <option value="Entertainment">Entertainment</option>
+    <option value="Bills">Bills</option>
+    <option value="Health">Health</option>
+    <option value="Education">Education</option>
+    <option value="Clothing">Clothing</option>
+    <option value="Other">Other</option>
+  </select>
+
+  <div class="date-filter-wrapper">
+    <i data-lucide="calendar-days"></i>
+
+    <select class="date-filter" id="transaction-date-filter"
+      aria-label="Filter transactions by date">
+      <option value="all-time">All Time</option>
+      <option value="this-month">This Month</option>
+      <option value="last-month">Last Month</option>
+      <option value="this-year">This Year</option>
+      <option value="last-year">Last Year</option>
+    </select>
+  </div>
+
+</div>
+
+</main>
+
+
+
     <script type="module" src="./dist/main.js"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
