@@ -27,3 +27,23 @@ function sortMonthlyTotals(monthlyTotals: Record<string, number>):[string,number
   )
 
 }
+
+function getMaxMonthlyExpense(sortedMonthlyTotals: [string, number][]):number{
+
+  let maxExpense = 0;
+  
+  for (const [_, amount] of sortedMonthlyTotals) {
+    if (amount > maxExpense) {
+      maxExpense = amount;
+    }
+  }
+
+  return maxExpense;
+}
+
+function calculateBarHeight(amount:number, maxExpense:number):number{
+  if(maxExpense === 0){
+    return 0;
+  }
+  return (amount / maxExpense) * 100;
+}
