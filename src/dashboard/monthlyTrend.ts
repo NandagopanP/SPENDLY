@@ -47,3 +47,16 @@ function calculateBarHeight(amount:number, maxExpense:number):number{
   }
   return (amount / maxExpense) * 100;
 }
+
+function formatMonthLabel(monthKey:string):string{
+
+  const date = new Date(`${monthKey}-01T00:00:00`);
+
+  const formattedDate = date.toLocaleDateString("en-US",{
+    month: "short",
+    year: "numeric"
+  })
+
+  return formattedDate;
+}
+
