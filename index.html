@@ -226,8 +226,183 @@
   </div>
 
 </div>
+<section class="all-transactions-card">
+
+  <div class="chart-header">
+    <div>
+      <h2>All Transactions</h2>
+      <p>View and manage your expense history</p>
+    </div>
+  </div>
+
+  <div class="transaction-table-wrapper">
+    <table class="transaction-table">
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Category</th>
+          <th>Date</th>
+          <th>Amount</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody id="transaction-table-body">
+
+        <tr>
+          <td>Dinner Out</td>
+
+          <td>
+            <div class="transaction-category">
+              <span class="category-dot"
+                style="background-color: #10B981">
+              </span>
+              <span>Food</span>
+            </div>
+          </td>
+
+          <td>07 Nov 2026</td>
+
+          <td class="transaction-amount">₹190.00</td>
+
+          <td>
+            <div class="transaction-actions">
+              <button class="edit-expense-btn"
+                aria-label="Edit expense">
+                <i data-lucide="pencil"></i>
+              </button>
+
+              <button class="delete-expense-btn"
+                aria-label="Delete expense">
+                <i data-lucide="trash-2"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+  <div class="transactions-pagination">
+
+  <p class="pagination-info" id="pagination-info">
+    Showing 1–5 of 7 transactions
+  </p>
+
+  <div class="pagination-controls">
+
+    <button class="pagination-btn" id="prev-page"
+      aria-label="Previous page" disabled>
+      <i data-lucide="chevron-left"></i>
+    </button>
+
+    <div class="page-numbers" id="page-numbers">
+      <button class="pagination-btn active">1</button>
+      <button class="pagination-btn">2</button>
+    </div>
+
+    <button class="pagination-btn" id="next-page"
+      aria-label="Next page">
+      <i data-lucide="chevron-right"></i>
+    </button>
+
+  </div>
+
+</div>
+
+</section>
 
 </main>
+
+<!-- Expense Modal -->
+
+<div class="expense-modal-overlay" id="expense-modal">
+
+  <div class="expense-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="expense-modal-title">
+
+    <div class="expense-modal-header">
+      <div>
+        <h2 id="expense-modal-title">Add Expense</h2>
+        <p>Enter your expense details below.</p>
+      </div>
+
+      <button type="button" class="modal-close-btn"
+        id="close-expense-modal" aria-label="Close">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <form id="expense-form">
+
+      <div class="expense-form-group">
+        <label for="expense-description">Description</label>
+        <input
+          type="text"
+          id="expense-description"
+          placeholder="e.g. Dinner with friends"
+          required
+        />
+      </div>
+
+      <div class="expense-form-group">
+        <label for="expense-amount">Amount (₹)</label>
+        <input
+          type="number"
+          id="expense-amount"
+          placeholder="0.00"
+          min="0.01"
+          step="0.01"
+          required
+        />
+      </div>
+
+      <div class="expense-form-group">
+        <label for="expense-category">Category</label>
+
+        <select id="expense-category" required>
+          <option value="" disabled selected>
+            Select category
+          </option>
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Selfcare">Selfcare</option>
+          <option value="Entertainment">Entertainment</option>
+          <option value="Bills">Bills</option>
+          <option value="Health">Health</option>
+          <option value="Education">Education</option>
+          <option value="Clothing">Clothing</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="expense-form-group">
+        <label for="expense-date">Date</label>
+        <input type="date" id="expense-date" required />
+      </div>
+
+      <div class="expense-modal-footer">
+
+        <button type="button" class="cancel-expense-btn"
+          id="cancel-expense-btn">
+          Cancel
+        </button>
+
+        <button type="submit" class="add-expense-btn"
+          id="submit-expense-btn">
+          <i data-lucide="plus"></i>
+          <span>Add Expense</span>
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
 
 
 

@@ -127,3 +127,354 @@
         flex-basis: 100%;
     }
 }
+
+/* All Transactions Card */
+
+.all-transactions-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+/* Transactions Table */
+
+.transaction-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 16px;
+}
+
+.transaction-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+.transaction-table thead {
+    background-color: #F6FAF8;
+}
+
+.transaction-table th {
+    padding: 14px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748B;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.transaction-table td {
+    padding: 16px;
+    color: #475569;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.transaction-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.transaction-table tbody tr:hover {
+    background-color: #F6FAF8;
+}
+
+.transaction-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.transaction-table td:first-child {
+    font-weight: 600;
+    color: #064E3B;
+}
+
+/* Category */
+
+.transaction-category {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.category-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Amount */
+
+.transaction-table .transaction-amount {
+    font-weight: 600;
+    color: #059669;
+    white-space: nowrap;
+}
+
+/* Action Buttons */
+
+.transaction-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.edit-expense-btn,
+.delete-expense-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    background-color: transparent;
+    border: none;
+    border-radius: 6px;
+    color: #64748B;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.transaction-actions svg {
+    width: 17px;
+    height: 17px;
+}
+
+.edit-expense-btn:hover {
+    background-color: #E8F5EF;
+    color: #059669;
+}
+
+.delete-expense-btn:hover {
+    background-color: #FEE2E2;
+    color: #DC2626;
+}
+
+/* Responsive Table */
+
+@media (max-width: 768px) {
+    .transaction-table {
+        min-width: 650px;
+    }
+}
+
+/* Pagination */
+
+.transactions-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 16px;
+    margin-top: 16px;
+    border-top: 1px solid #E2E8F0;
+}
+
+.pagination-info {
+    font-size: 13px;
+    color: #64748B;
+}
+
+.pagination-controls,
+.page-numbers {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pagination-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    color: #64748B;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.pagination-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background-color: #F6FAF8;
+    color: #064E3B;
+}
+
+.pagination-btn.active {
+    background-color: #E8F5EF;
+    color: #064E3B;
+    border-color: #10B981;
+    font-weight: 600;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .transactions-pagination {
+        flex-wrap: wrap;
+    }
+}
+
+/* Expense Modal Overlay */
+
+.expense-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.expense-modal-overlay[hidden] {
+    display: none;
+}
+
+/* Modal Container */
+
+.expense-modal {
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Modal Header */
+
+.expense-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.expense-modal-header h2 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #064E3B;
+    margin-bottom: 6px;
+}
+
+.expense-modal-header p {
+    font-size: 13px;
+    color: #64748B;
+}
+
+.modal-close-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 6px;
+    background-color: transparent;
+    color: #64748B;
+    cursor: pointer;
+}
+
+.modal-close-btn:hover {
+    background-color: #F1F5F9;
+}
+
+.modal-close-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Expense Form */
+
+#expense-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.expense-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.expense-form-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #064E3B;
+}
+
+.expense-form-group input,
+.expense-form-group select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #064E3B;
+    outline: none;
+}
+
+.expense-form-group input::placeholder {
+    color: #94A3B8;
+}
+
+.expense-form-group input:focus,
+.expense-form-group select:focus {
+    border-color: #10B981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+}
+
+/* Modal Footer */
+
+.expense-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding-top: 20px;
+    margin-top: 4px;
+    border-top: 1px solid #E2E8F0;
+}
+
+.cancel-expense-btn {
+    padding: 12px 18px;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #64748B;
+    cursor: pointer;
+}
+
+.cancel-expense-btn:hover {
+    background-color: #F6FAF8;
+    color: #064E3B;
+}
