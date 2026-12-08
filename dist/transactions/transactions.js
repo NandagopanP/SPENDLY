@@ -1,8 +1,15 @@
+const ITEMS_PER_PAGE = 6;
+let currentPage = 1;
 export function renderTransactionsTable(expenseList) {
     let tableElement = document.getElementById("transaction-table-body");
     if (tableElement) {
         let tableHtml = "";
-        for (const expense of expenseList) {
+        const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+        const endIndex = startIndex + ITEMS_PER_PAGE;
+        const paginatedExpenses = expenseList.slice(startIndex, endIndex);
+        const totalPages = Math.ceil(expenseList.length / ITEMS_PER_PAGE);
+        console.log(totalPages);
+        for (const expense of paginatedExpenses) {
             tableHtml += `<tr>
           <td>${expense.description}</td>
 

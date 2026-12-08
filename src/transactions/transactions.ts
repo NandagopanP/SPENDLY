@@ -1,5 +1,8 @@
-
 import type { Expense } from "../types.js";
+
+const ITEMS_PER_PAGE = 6;
+let currentPage = 1;
+
 
 declare global {
   interface Window {
@@ -15,7 +18,15 @@ export function renderTransactionsTable(expenseList: Expense[]): void {
   if (tableElement) {
     let tableHtml = "";
 
-    for (const expense of expenseList) {
+    const startIndex:number = (currentPage-1)*ITEMS_PER_PAGE;
+    const endIndex:number = startIndex + ITEMS_PER_PAGE;
+
+    const paginatedExpenses = expenseList.slice(startIndex, endIndex)
+
+    const totalPages:number = Math.ceil(expenseList.length/ITEMS_PER_PAGE);
+    console.log(totalPages)
+
+    for (const expense of paginatedExpenses) {
       tableHtml += `<tr>
           <td>${expense.description}</td>
 
