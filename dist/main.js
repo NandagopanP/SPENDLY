@@ -20,4 +20,4 @@ if (dateFilter) {
 }
 renderTransactions(expenses);
 initializeNavigation();
-renderTransactionsTable();
+renderTransactionsTable(expenses);

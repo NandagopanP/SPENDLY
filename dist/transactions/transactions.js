@@ -1,9 +1,8 @@
-import { expenses } from "../expenses.js";
-export function renderTransactionsTable() {
+export function renderTransactionsTable(expenseList) {
     let tableElement = document.getElementById("transaction-table-body");
     if (tableElement) {
         let tableHtml = "";
-        for (const expense of expenses) {
+        for (const expense of expenseList) {
             tableHtml += `<tr>
           <td>${expense.description}</td>
 
@@ -36,5 +35,6 @@ export function renderTransactionsTable() {
         </tr>`;
         }
         tableElement.innerHTML = tableHtml;
+        window.lucide.createIcons();
     }
 }

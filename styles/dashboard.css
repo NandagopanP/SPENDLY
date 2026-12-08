@@ -116,8 +116,9 @@ body {
 }
 
 .header-title{
+    font-family: "Inter", sans-serif;
     font-size: 28px;
-    font-weight: 700;
+    font-weight: 600;
     color: #064E3B;
     margin-bottom: 6px;
 }

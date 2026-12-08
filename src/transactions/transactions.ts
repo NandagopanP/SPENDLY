@@ -1,12 +1,21 @@
-import { expenses } from "../expenses.js";
 
-export function renderTransactionsTable(): void {
+import type { Expense } from "../types.js";
+
+declare global {
+  interface Window {
+    lucide: {
+      createIcons: () => void;
+    };
+  }
+}
+
+export function renderTransactionsTable(expenseList: Expense[]): void {
   let tableElement = document.getElementById("transaction-table-body");
 
   if (tableElement) {
     let tableHtml = "";
 
-    for (const expense of expenses) {
+    for (const expense of expenseList) {
       tableHtml += `<tr>
           <td>${expense.description}</td>
 
@@ -39,5 +48,6 @@ export function renderTransactionsTable(): void {
         </tr>`;
     }
     tableElement.innerHTML = tableHtml;
+    window.lucide.createIcons();
   }
 }
