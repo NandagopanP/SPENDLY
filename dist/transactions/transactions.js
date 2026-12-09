@@ -28,7 +28,10 @@ export function renderTransactionsTable(expenseList) {
         if (pageInfo) {
             pageInfo.textContent = `Showing ${startItem} - ${endItem} of ${expenseList.length} transactions`;
         }
-        const paginatedExpenses = expenseList.slice(startIndex, endIndex);
+        const sortedExpenses = [...expenseList].sort((a, b) => {
+            return new Date(b.date).getTime() - new Date(a.date).getTime();
+        });
+        const paginatedExpenses = sortedExpenses.slice(startIndex, endIndex);
         const totalPages = Math.ceil(expenseList.length / ITEMS_PER_PAGE);
         if (prevButton) {
             prevButton.disabled = currentPage === 1;
