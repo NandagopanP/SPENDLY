@@ -5,7 +5,7 @@ import { renderTransactions } from "./dashboard/recentTransactions.js";
 import { updateCategoryChart } from "./dashboard/categoryChart.js";
 import { updateMonthlyTrend } from "./dashboard/monthlyTrend.js";
 import { initializeNavigation } from "./navigation.js";
-import { renderTransactionsTable, initializePagination } from "./transactions/transactions.js";
+import { renderTransactionsTable, initializePagination, renderPageNumbers } from "./transactions/transactions.js";
 
 function updateDashboard(range: string): void {
   const filteredExpenses = filterExpensesByDate(range);
@@ -29,3 +29,4 @@ renderTransactions(expenses);
 initializeNavigation();
 renderTransactionsTable(expenses);
 initializePagination(expenses);
+

@@ -1,3 +1,4 @@
+import { expenses } from "../expenses.js";
 const ITEMS_PER_PAGE = 6;
 let currentPage = 1;
 export function renderTransactionsTable(expenseList) {
@@ -56,6 +57,7 @@ export function renderTransactionsTable(expenseList) {
         }
         tableElement.innerHTML = tableHtml;
         window.lucide.createIcons();
+        renderPageNumbers(totalPages);
     }
 }
 export function initializePagination(expenseList) {
@@ -70,5 +72,67 @@ export function initializePagination(expenseList) {
         renderTransactionsTable(expenseList);
     });
 }
-function renderPageNumbers(totalPages) {
+export function renderPageNumbers(totalPages) {
+    const pageNumbers = document.getElementById("page-numbers");
+    if (pageNumbers) {
+        let buttonsHtml = "";
+        // Beginning pages
+        if (currentPage <= 3) {
+            for (let page = 1; page <= Math.min(5, totalPages); page++) {
+                buttonsHtml += `
+          <button class="page-number ${page === currentPage ? "active" : ""}">
+            ${page}
+          </button>
+        `;
+            }
+            if (totalPages > 5) {
+                buttonsHtml += `<span class="page-ellipsis">...</span>`;
+                buttonsHtml += `
+          <button class="page-number">
+            ${totalPages}
+          </button>
+        `;
+            }
+        }
+        // Middle pages
+        else if (currentPage > 3 && currentPage < totalPages - 2) {
+            buttonsHtml += `
+        <button class="page-number">1</button>
+      `;
+            buttonsHtml += `<span class="page-ellipsis">...</span>`;
+            for (let page = currentPage - 2; page <= currentPage + 2; page++) {
+                buttonsHtml += `
+    <button class="page-number ${page === currentPage ? "active" : ""}">
+      ${page}
+    </button>
+  `;
+            }
+            buttonsHtml += `<span class="page-ellipsis">...</span>`;
+            buttonsHtml += `
+  <button class="page-number">${totalPages}</button>
+`;
+        }
+        else {
+            // Ending pages
+            buttonsHtml += `
+    <button class="page-number">1</button>
+  `;
+            buttonsHtml += `<span class="page-ellipsis">...</span>`;
+            for (let page = totalPages - 4; page <= totalPages; page++) {
+                buttonsHtml += `
+      <button class="page-number ${page === currentPage ? "active" : ""}">
+        ${page}
+      </button>
+    `;
+            }
+        }
+        pageNumbers.innerHTML = buttonsHtml;
+        const pageButtons = pageNumbers.querySelectorAll(".page-number");
+        pageButtons.forEach((button) => {
+            button.addEventListener("click", () => {
+                currentPage = Number(button.textContent);
+                renderTransactionsTable(expenses);
+            });
+        });
+    }
 }

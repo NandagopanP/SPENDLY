@@ -336,6 +336,12 @@
     }
 }
 
+.page-number.active {
+  background-color: #064E3B;
+  color: white;
+  border-color: #064E3B;
+}
+
 /* Expense Modal Overlay */
 
 .expense-modal-overlay {
