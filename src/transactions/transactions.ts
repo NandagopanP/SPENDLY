@@ -14,6 +14,12 @@ declare global {
 
 export function renderTransactionsTable(expenseList: Expense[]): void {
   let tableElement = document.getElementById("transaction-table-body");
+  const prevButton = document.getElementById("prev-page") as HTMLButtonElement | null;
+  const nextButton = document.getElementById("next-page") as HTMLButtonElement | null;
+
+ 
+
+
 
   if (tableElement) {
     let tableHtml = "";
@@ -21,10 +27,26 @@ export function renderTransactionsTable(expenseList: Expense[]): void {
     const startIndex:number = (currentPage-1)*ITEMS_PER_PAGE;
     const endIndex:number = startIndex + ITEMS_PER_PAGE;
 
+    const startItem = startIndex + 1;
+    const endItem = Math.min(endIndex, expenseList.length);
+
+    const pageInfo = document.getElementById("pagination-info");
+    if(pageInfo){
+    pageInfo.textContent = `Showing ${startItem} - ${endItem} of ${expenseList.length} transactions`;
+    }
+
     const paginatedExpenses = expenseList.slice(startIndex, endIndex)
 
     const totalPages:number = Math.ceil(expenseList.length/ITEMS_PER_PAGE);
-    console.log(totalPages)
+    
+    
+
+    if(prevButton){
+      prevButton.disabled = currentPage === 1;
+    }
+    if(nextButton){
+      nextButton.disabled = currentPage === totalPages;
+    }
 
     for (const expense of paginatedExpenses) {
       tableHtml += `<tr>
@@ -60,5 +82,24 @@ export function renderTransactionsTable(expenseList: Expense[]): void {
     }
     tableElement.innerHTML = tableHtml;
     window.lucide.createIcons();
+    
   }
+}
+
+export function initializePagination(expenseList:Expense[]): void {
+ const nextButton = document.getElementById("next-page") as HTMLButtonElement | null;
+ const prevButton = document.getElementById("prev-page") as HTMLButtonElement | null;
+
+  nextButton?.addEventListener("click",()=>{
+    currentPage ++;
+    renderTransactionsTable(expenseList);
+  })
+  prevButton?.addEventListener("click",()=>{
+    currentPage --;
+    renderTransactionsTable(expenseList)
+  })
+}
+
+function renderPageNumbers(totalPages: number): void {
+
 }
