@@ -1,9 +1,6 @@
 import type { Expense } from "../types.js";
 import { expenses } from "../expenses.js";
 
-const ITEMS_PER_PAGE = 6;
-let currentPage = 1;
-
 declare global {
   interface Window {
     lucide: {
@@ -11,6 +8,23 @@ declare global {
     };
   }
 }
+
+const ITEMS_PER_PAGE = 6;
+let currentPage = 1;
+const addExpenseButton = document.getElementById("add-expense-btn");
+const expenseModal = document.getElementById("expense-modal");
+const closeButton = document.getElementById("close-expense-modal");
+const cancelButton = document.getElementById("cancel-expense-btn");
+
+addExpenseButton?.addEventListener("click", () => {
+  expenseModal?.removeAttribute("hidden");
+});
+closeButton?.addEventListener("click", () => {
+  expenseModal?.setAttribute("hidden", "");
+});
+cancelButton?.addEventListener("click", () => {
+  expenseModal?.setAttribute("hidden", "");
+});
 
 export function renderTransactionsTable(expenseList: Expense[]): void {
   let tableElement = document.getElementById("transaction-table-body");
@@ -150,22 +164,22 @@ export function renderPageNumbers(totalPages: number): void {
       buttonsHtml += `
   <button class="page-number">${totalPages}</button>
 `;
-    }else {
-  // Ending pages
-  buttonsHtml += `
+    } else {
+      // Ending pages
+      buttonsHtml += `
     <button class="page-number">1</button>
   `;
 
-  buttonsHtml += `<span class="page-ellipsis">...</span>`;
+      buttonsHtml += `<span class="page-ellipsis">...</span>`;
 
-  for (let page = totalPages - 4; page <= totalPages; page++) {
-    buttonsHtml += `
+      for (let page = totalPages - 4; page <= totalPages; page++) {
+        buttonsHtml += `
       <button class="page-number ${page === currentPage ? "active" : ""}">
         ${page}
       </button>
     `;
-  }
-}
+      }
+    }
 
     pageNumbers.innerHTML = buttonsHtml;
 

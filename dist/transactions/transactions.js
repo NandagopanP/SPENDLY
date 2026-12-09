@@ -1,6 +1,19 @@
 import { expenses } from "../expenses.js";
 const ITEMS_PER_PAGE = 6;
 let currentPage = 1;
+const addExpenseButton = document.getElementById("add-expense-btn");
+const expenseModal = document.getElementById("expense-modal");
+const closeButton = document.getElementById("close-expense-modal");
+const cancelButton = document.getElementById("cancel-expense-btn");
+addExpenseButton?.addEventListener("click", () => {
+    expenseModal?.removeAttribute("hidden");
+});
+closeButton?.addEventListener("click", () => {
+    expenseModal?.setAttribute("hidden", "");
+});
+cancelButton?.addEventListener("click", () => {
+    expenseModal?.setAttribute("hidden", "");
+});
 export function renderTransactionsTable(expenseList) {
     let tableElement = document.getElementById("transaction-table-body");
     const prevButton = document.getElementById("prev-page");
