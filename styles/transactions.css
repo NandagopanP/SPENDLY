@@ -290,7 +290,8 @@
     gap: 6px;
 }
 
-.pagination-btn {
+.pagination-btn,
+.page-number {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -308,17 +309,23 @@
     transition: background-color 0.2s ease;
 }
 
+.page-number {
+    cursor: pointer;
+}
+
 .pagination-btn svg {
     width: 16px;
     height: 16px;
 }
 
-.pagination-btn:hover:not(:disabled) {
+.pagination-btn:hover:not(:disabled),
+.page-number:hover {
     background-color: #F6FAF8;
     color: #064E3B;
 }
 
-.pagination-btn.active {
+.pagination-btn.active,
+.page-number.active {
     background-color: #E8F5EF;
     color: #064E3B;
     border-color: #10B981;
@@ -336,10 +343,8 @@
     }
 }
 
-.page-number.active {
-  background-color: #064E3B;
-  color: white;
-  border-color: #064E3B;
+.page-ellipsis {
+    color: #64748B;
 }
 
 /* Expense Modal Overlay */

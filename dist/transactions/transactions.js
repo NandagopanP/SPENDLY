@@ -38,7 +38,10 @@ expenseForm?.addEventListener("submit", (event) => {
         date: dateValue
     };
     expenses.push(newExpense);
+    currentPage = 1;
     renderTransactionsTable(expenses);
+    expenseForm?.reset();
+    expenseModal?.setAttribute("hidden", "");
 });
 export function renderTransactionsTable(expenseList) {
     let tableElement = document.getElementById("transaction-table-body");

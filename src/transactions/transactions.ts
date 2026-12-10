@@ -27,6 +27,7 @@ closeButton?.addEventListener("click", () => {
 cancelButton?.addEventListener("click", () => {
   expenseModal?.setAttribute("hidden", "");
 });
+
 expenseForm?.addEventListener("submit", (event) => {
   event.preventDefault();
   const description = document.getElementById("expense-description") as HTMLInputElement;
@@ -54,7 +55,11 @@ const newExpense: Expense = {
   date: dateValue
 }
 expenses.push(newExpense);
+currentPage = 1;
 renderTransactionsTable(expenses);
+
+expenseForm?.reset();
+expenseModal?.setAttribute("hidden", "");
 
 
 });
