@@ -6,6 +6,10 @@ const expenseModal = document.getElementById("expense-modal");
 const closeButton = document.getElementById("close-expense-modal");
 const cancelButton = document.getElementById("cancel-expense-btn");
 const expenseForm = document.getElementById("expense-form");
+const description = document.getElementById("expense-description");
+const amount = document.getElementById("expense-amount");
+const category = document.getElementById("expense-category");
+const date = document.getElementById("expense-date");
 addExpenseButton?.addEventListener("click", () => {
     expenseModal?.removeAttribute("hidden");
 });
@@ -17,10 +21,6 @@ cancelButton?.addEventListener("click", () => {
 });
 expenseForm?.addEventListener("submit", (event) => {
     event.preventDefault();
-    const description = document.getElementById("expense-description");
-    const amount = document.getElementById("expense-amount");
-    const category = document.getElementById("expense-category");
-    const date = document.getElementById("expense-date");
     const descriptionValue = description.value.trim();
     const amountValue = Number(amount.value);
     const categoryValue = category.value;
@@ -88,6 +88,7 @@ export function renderTransactionsTable(expenseList) {
           <td>
             <div class="transaction-actions">
               <button class="edit-expense-btn"
+                data-id="${expense.id}"
                 aria-label="Edit expense">
                 <i data-lucide="pencil"></i>
               </button>
@@ -102,8 +103,26 @@ export function renderTransactionsTable(expenseList) {
         }
         tableElement.innerHTML = tableHtml;
         window.lucide.createIcons();
+        initializeEditButtons();
         renderPageNumbers(totalPages);
     }
+}
+export function initializeEditButtons() {
+    const editButtons = document.querySelectorAll(".edit-expense-btn");
+    editButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+            const expenseId = Number(button.dataset.id);
+            const selectedExpense = expenses.find((expense) => expense.id === expenseId);
+            if (!selectedExpense) {
+                return;
+            }
+            description.value = selectedExpense.description;
+            amount.value = String(selectedExpense.amount);
+            category.value = selectedExpense.category;
+            date.value = selectedExpense.date;
+            console.log(expenseId);
+        });
+    });
 }
 export function initializePagination(expenseList) {
     const nextButton = document.getElementById("next-page");

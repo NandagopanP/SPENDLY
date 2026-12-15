@@ -16,6 +16,10 @@ const expenseModal = document.getElementById("expense-modal");
 const closeButton = document.getElementById("close-expense-modal");
 const cancelButton = document.getElementById("cancel-expense-btn");
 const expenseForm = document.getElementById("expense-form") as HTMLFormElement | null;
+const description = document.getElementById("expense-description") as HTMLInputElement;
+const amount = document.getElementById("expense-amount") as HTMLInputElement;
+const category = document.getElementById("expense-category") as HTMLSelectElement;
+const date = document.getElementById("expense-date") as HTMLInputElement;
 
 
 addExpenseButton?.addEventListener("click", () => {
@@ -30,10 +34,6 @@ cancelButton?.addEventListener("click", () => {
 
 expenseForm?.addEventListener("submit", (event) => {
   event.preventDefault();
-  const description = document.getElementById("expense-description") as HTMLInputElement;
-  const amount = document.getElementById("expense-amount") as HTMLInputElement;
-  const category = document.getElementById("expense-category") as HTMLSelectElement;
-  const date = document.getElementById("expense-date") as HTMLInputElement;
 
   const descriptionValue = description.value.trim();
   const amountValue = Number(amount.value);
@@ -123,6 +123,7 @@ export function renderTransactionsTable(expenseList: Expense[]): void {
           <td>
             <div class="transaction-actions">
               <button class="edit-expense-btn"
+                data-id="${expense.id}"
                 aria-label="Edit expense">
                 <i data-lucide="pencil"></i>
               </button>
@@ -137,8 +138,32 @@ export function renderTransactionsTable(expenseList: Expense[]): void {
     }
     tableElement.innerHTML = tableHtml;
     window.lucide.createIcons();
+    initializeEditButtons();
     renderPageNumbers(totalPages);
   }
+}
+
+export function initializeEditButtons():void{
+
+  const editButtons = document.querySelectorAll(".edit-expense-btn")
+
+  editButtons.forEach((button)=>{
+    button.addEventListener("click",()=>{
+      const expenseId = Number((button as HTMLButtonElement).dataset.id);
+      const selectedExpense = expenses.find((expense) => expense.id === expenseId);
+      if (!selectedExpense) {
+        return;
+        
+      }
+      description.value = selectedExpense.description;
+      amount.value = String(selectedExpense.amount);
+      category.value = selectedExpense.category;
+      date.value = selectedExpense.date;
+      
+      
+      console.log(expenseId);
+    })
+  })
 }
 
 export function initializePagination(expenseList: Expense[]): void {
