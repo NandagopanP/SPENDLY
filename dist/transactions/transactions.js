@@ -2,6 +2,7 @@ import { expenses } from "../expenses.js";
 const ITEMS_PER_PAGE = 6;
 let currentPage = 1;
 let editingExpenseId = null;
+let deletingExpenseId = null;
 const addExpenseButton = document.getElementById("add-expense-btn");
 const expenseModal = document.getElementById("expense-modal");
 const closeButton = document.getElementById("close-expense-modal");
@@ -147,6 +148,7 @@ export function renderTransactionsTable(expenseList) {
         tableElement.innerHTML = tableHtml;
         window.lucide.createIcons();
         initializeEditButtons();
+        initializeDeleteButtons();
         renderPageNumbers(totalPages);
     }
 }
@@ -169,6 +171,37 @@ export function initializeEditButtons() {
             category.value = selectedExpense.category;
             date.value = selectedExpense.date;
             expenseModal?.removeAttribute("hidden");
+        });
+    });
+}
+//initialize delete button
+function initializeDeleteButtons() {
+    const deleteButtons = document.querySelectorAll(".delete-expense-btn");
+    deleteButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+            const expenseId = Number(button.dataset.id);
+            const selectedExpense = expenses.find((expense) => expense.id === expenseId);
+            if (!selectedExpense)
+                return;
+            deletingExpenseId = selectedExpense.id;
+            const deleteDescription = document.getElementById("delete-expense-description");
+            const deleteAmount = document.getElementById("delete-expense-amount");
+            const deleteCategory = document.getElementById("delete-expense-category");
+            const deleteDate = document.getElementById("delete-expense-date");
+            if (deleteDescription) {
+                deleteDescription.textContent = selectedExpense.description;
+            }
+            if (deleteAmount) {
+                deleteAmount.textContent = `₹${selectedExpense.amount.toFixed(2)}`;
+            }
+            if (deleteCategory) {
+                deleteCategory.textContent = selectedExpense.category;
+            }
+            if (deleteDate) {
+                deleteDate.textContent = selectedExpense.date;
+            }
+            const deleteModal = document.getElementById("delete-modal");
+            deleteModal?.removeAttribute("hidden");
         });
     });
 }
