@@ -11,6 +11,7 @@ declare global {
 
 const ITEMS_PER_PAGE = 6;
 let currentPage = 1;
+let editingExpenseId: number | null = null;
 const addExpenseButton = document.getElementById("add-expense-btn");
 const expenseModal = document.getElementById("expense-modal");
 const closeButton = document.getElementById("close-expense-modal");
@@ -54,7 +55,17 @@ const newExpense: Expense = {
   category:categoryValue as Expense["category"],
   date: dateValue
 }
-expenses.push(newExpense);
+if (editingExpenseId !== null) {
+  const expenseIndex = expenses.findIndex(
+    (expense) => expense.id === editingExpenseId
+  );
+
+  if (expenseIndex !== -1) {
+    expenses[expenseIndex] = newExpense;
+  }
+} else {
+  expenses.push(newExpense);
+}
 currentPage = 1;
 renderTransactionsTable(expenses);
 
@@ -159,6 +170,7 @@ export function initializeEditButtons():void{
       amount.value = String(selectedExpense.amount);
       category.value = selectedExpense.category;
       date.value = selectedExpense.date;
+      expenseModal?.removeAttribute("hidden");
       
       
       console.log(expenseId);

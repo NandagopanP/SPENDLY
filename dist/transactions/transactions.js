@@ -120,6 +120,7 @@ export function initializeEditButtons() {
             amount.value = String(selectedExpense.amount);
             category.value = selectedExpense.category;
             date.value = selectedExpense.date;
+            expenseModal?.removeAttribute("hidden");
             console.log(expenseId);
         });
     });
