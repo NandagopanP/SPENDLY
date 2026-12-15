@@ -1,6 +1,7 @@
 import { expenses } from "../expenses.js";
 const ITEMS_PER_PAGE = 6;
 let currentPage = 1;
+let editingExpenseId = null;
 const addExpenseButton = document.getElementById("add-expense-btn");
 const expenseModal = document.getElementById("expense-modal");
 const closeButton = document.getElementById("close-expense-modal");
@@ -10,41 +11,78 @@ const description = document.getElementById("expense-description");
 const amount = document.getElementById("expense-amount");
 const category = document.getElementById("expense-category");
 const date = document.getElementById("expense-date");
+const submitExpenseButton = document.getElementById("submit-expense-btn");
+// Open Add Expense modal
 addExpenseButton?.addEventListener("click", () => {
+    editingExpenseId = null;
+    submitExpenseButton.textContent = "Add Expense";
+    expenseForm?.reset();
     expenseModal?.removeAttribute("hidden");
 });
+// Close modal
 closeButton?.addEventListener("click", () => {
+    editingExpenseId = null;
+    submitExpenseButton.textContent = "Add Expense";
+    expenseForm?.reset();
     expenseModal?.setAttribute("hidden", "");
 });
+// Cancel modal
 cancelButton?.addEventListener("click", () => {
+    editingExpenseId = null;
+    submitExpenseButton.textContent = "Add Expense";
+    expenseForm?.reset();
     expenseModal?.setAttribute("hidden", "");
 });
+// Submit Add/Edit form
 expenseForm?.addEventListener("submit", (event) => {
     event.preventDefault();
     const descriptionValue = description.value.trim();
     const amountValue = Number(amount.value);
     const categoryValue = category.value;
     const dateValue = date.value;
-    if (!descriptionValue || amountValue <= 0 || !categoryValue || !dateValue) {
+    if (!descriptionValue ||
+        !Number.isFinite(amountValue) ||
+        amountValue <= 0 ||
+        !categoryValue ||
+        !dateValue) {
         alert("Please fill in all fields correctly.");
         return;
     }
-    const newId = Math.max(...expenses.map((expense) => expense.id)) + 1;
+    const newId = expenses.length > 0
+        ? Math.max(...expenses.map((expense) => expense.id)) + 1
+        : 1;
     const newExpense = {
-        id: newId,
+        id: editingExpenseId ?? newId,
         description: descriptionValue,
         amount: amountValue,
         category: categoryValue,
-        date: dateValue
+        date: dateValue,
     };
-    expenses.push(newExpense);
+    if (editingExpenseId !== null) {
+        const expenseIndex = expenses.findIndex((expense) => expense.id === editingExpenseId);
+        if (expenseIndex !== -1) {
+            expenses[expenseIndex] = newExpense;
+        }
+        else {
+            alert("Expense not found.");
+            return;
+        }
+    }
+    else {
+        expenses.push(newExpense);
+    }
     currentPage = 1;
     renderTransactionsTable(expenses);
-    expenseForm?.reset();
+    editingExpenseId = null;
+    if (submitExpenseButton) {
+        submitExpenseButton.textContent = "Add Expense";
+    }
+    expenseForm.reset();
     expenseModal?.setAttribute("hidden", "");
 });
+// Render transactions table
 export function renderTransactionsTable(expenseList) {
-    let tableElement = document.getElementById("transaction-table-body");
+    const tableElement = document.getElementById("transaction-table-body");
     const prevButton = document.getElementById("prev-page");
     const nextButton = document.getElementById("next-page");
     if (tableElement) {
@@ -69,7 +107,8 @@ export function renderTransactionsTable(expenseList) {
             nextButton.disabled = currentPage === totalPages;
         }
         for (const expense of paginatedExpenses) {
-            tableHtml += `<tr>
+            tableHtml += `
+        <tr>
           <td>${expense.description}</td>
 
           <td>
@@ -83,7 +122,9 @@ export function renderTransactionsTable(expenseList) {
 
           <td>${expense.date}</td>
 
-          <td class="transaction-amount">₹${expense.amount.toFixed(2)}</td>
+          <td class="transaction-amount">
+            ₹${expense.amount.toFixed(2)}
+          </td>
 
           <td>
             <div class="transaction-actions">
@@ -94,12 +135,14 @@ export function renderTransactionsTable(expenseList) {
               </button>
 
               <button class="delete-expense-btn"
+                data-id="${expense.id}"
                 aria-label="Delete expense">
                 <i data-lucide="trash-2"></i>
               </button>
             </div>
           </td>
-        </tr>`;
+        </tr>
+      `;
         }
         tableElement.innerHTML = tableHtml;
         window.lucide.createIcons();
@@ -107,6 +150,7 @@ export function renderTransactionsTable(expenseList) {
         renderPageNumbers(totalPages);
     }
 }
+// Initialize Edit buttons
 export function initializeEditButtons() {
     const editButtons = document.querySelectorAll(".edit-expense-btn");
     editButtons.forEach((button) => {
@@ -116,15 +160,19 @@ export function initializeEditButtons() {
             if (!selectedExpense) {
                 return;
             }
+            editingExpenseId = selectedExpense.id;
+            if (submitExpenseButton) {
+                submitExpenseButton.textContent = "Save Changes";
+            }
             description.value = selectedExpense.description;
             amount.value = String(selectedExpense.amount);
             category.value = selectedExpense.category;
             date.value = selectedExpense.date;
             expenseModal?.removeAttribute("hidden");
-            console.log(expenseId);
         });
     });
 }
+// Initialize pagination
 export function initializePagination(expenseList) {
     const nextButton = document.getElementById("next-page");
     const prevButton = document.getElementById("prev-page");
@@ -137,11 +185,11 @@ export function initializePagination(expenseList) {
         renderTransactionsTable(expenseList);
     });
 }
+// Render pagination page numbers
 export function renderPageNumbers(totalPages) {
     const pageNumbers = document.getElementById("page-numbers");
     if (pageNumbers) {
         let buttonsHtml = "";
-        // Beginning pages
         if (currentPage <= 3) {
             for (let page = 1; page <= Math.min(5, totalPages); page++) {
                 buttonsHtml += `
@@ -153,42 +201,34 @@ export function renderPageNumbers(totalPages) {
             if (totalPages > 5) {
                 buttonsHtml += `<span class="page-ellipsis">...</span>`;
                 buttonsHtml += `
-          <button class="page-number">
-            ${totalPages}
-          </button>
+          <button class="page-number">${totalPages}</button>
         `;
             }
         }
-        // Middle pages
         else if (currentPage > 3 && currentPage < totalPages - 2) {
-            buttonsHtml += `
-        <button class="page-number">1</button>
-      `;
+            buttonsHtml += `<button class="page-number">1</button>`;
             buttonsHtml += `<span class="page-ellipsis">...</span>`;
             for (let page = currentPage - 2; page <= currentPage + 2; page++) {
                 buttonsHtml += `
-    <button class="page-number ${page === currentPage ? "active" : ""}">
-      ${page}
-    </button>
-  `;
+          <button class="page-number ${page === currentPage ? "active" : ""}">
+            ${page}
+          </button>
+        `;
             }
             buttonsHtml += `<span class="page-ellipsis">...</span>`;
             buttonsHtml += `
-  <button class="page-number">${totalPages}</button>
-`;
+        <button class="page-number">${totalPages}</button>
+      `;
         }
         else {
-            // Ending pages
-            buttonsHtml += `
-    <button class="page-number">1</button>
-  `;
+            buttonsHtml += `<button class="page-number">1</button>`;
             buttonsHtml += `<span class="page-ellipsis">...</span>`;
             for (let page = totalPages - 4; page <= totalPages; page++) {
                 buttonsHtml += `
-      <button class="page-number ${page === currentPage ? "active" : ""}">
-        ${page}
-      </button>
-    `;
+          <button class="page-number ${page === currentPage ? "active" : ""}">
+            ${page}
+          </button>
+        `;
             }
         }
         pageNumbers.innerHTML = buttonsHtml;
