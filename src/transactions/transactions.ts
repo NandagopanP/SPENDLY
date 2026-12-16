@@ -19,6 +19,37 @@ const addExpenseButton = document.getElementById("add-expense-btn");
 const expenseModal = document.getElementById("expense-modal");
 const closeButton = document.getElementById("close-expense-modal");
 const cancelButton = document.getElementById("cancel-expense-btn");
+const cancelDeleteButton = document.getElementById("cancel-delete-btn");
+const deleteModal = document.getElementById("delete-modal");
+const confirmDeleteButton = document.getElementById("confirm-delete-btn");
+
+confirmDeleteButton?.addEventListener("click", () => {
+  if (deletingExpenseId === null) return;
+
+  const expenseIndex = expenses.findIndex(
+    (expense) => expense.id === deletingExpenseId
+  );
+
+  if (expenseIndex === -1) return;
+
+  // Remove the selected expense
+  expenses.splice(expenseIndex, 1);
+
+  // Reset deletion state
+  deletingExpenseId = null;
+
+  // Close confirmation modal
+  deleteModal?.setAttribute("hidden", "");
+
+  // Refresh the transactions table
+  currentPage = 1;
+  renderTransactionsTable(expenses);
+});
+
+cancelDeleteButton?.addEventListener("click", () => {
+  deletingExpenseId = null;
+  deleteModal?.setAttribute("hidden", "");
+});
 
 const expenseForm = document.getElementById(
   "expense-form",
