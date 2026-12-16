@@ -4,7 +4,8 @@ import { renderTransactions } from "./dashboard/recentTransactions.js";
 import { updateCategoryChart } from "./dashboard/categoryChart.js";
 import { updateMonthlyTrend } from "./dashboard/monthlyTrend.js";
 import { initializeNavigation } from "./navigation.js";
-import { renderTransactionsTable, initializePagination } from "./transactions/transactions.js";
+import { initializeTransactions } from "./transactions/transactions.js";
+initializeTransactions();
 function updateDashboard(range) {
     const filteredExpenses = filterExpensesByDate(range);
     updateSummary(filteredExpenses);
@@ -20,5 +21,3 @@ if (dateFilter) {
 }
 renderTransactions(expenses);
 initializeNavigation();
-renderTransactionsTable(expenses);
-initializePagination(expenses);
